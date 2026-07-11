@@ -21,7 +21,7 @@ You can then add Fancy Tab Sections to your dependencies like such:
 ```
 dependencies {
     //fancy tab sections
-    jarJar(implementation("maven.modrinth:fancytabsections:2.0-NEOFORGE-1.21.1"))
+    jarJar(implementation("maven.modrinth:fancytabsections:3.2-NEOFORGE-1.21.1"))
 }
 ```
 
