@@ -82,3 +82,7 @@ Here is an example of an implementation
 You may also look at [Starcatcher which implements this library](https://github.com/wdiscute/starcatcher/blob/2.4-neoforge-1.21.1/src/main/java/com/wdiscute/starcatcher/registry/SCCreativeModeTabs.java).
 
 Please note that Fancy Tab Sections does not register a Creative Mode Tab for you.
+
+# Making your own custom Section behaviour
+
+Fancy Tab Sections accepts any class which implements `Section`. This means you can make your own Section behaviour very easily. If you want to do this I would hope you know enough about java that any further explanation is not needed. 
