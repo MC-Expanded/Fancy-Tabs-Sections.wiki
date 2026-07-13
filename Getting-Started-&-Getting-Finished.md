@@ -1,8 +1,8 @@
 Fancy Tabs Neo is a library mod made to be Jar-in-Jar'd which allows for the use of Sections in Creative Mode Inventory Tabs
 
-<img width="813" height="873" alt="image" src="https://github.com/user-attachments/assets/66ca82cc-42b7-4c3e-a083-9e88e71c073a" />
+![image](https://github.com/user-attachments/assets/813d8973-8f6e-4a66-84a0-58fa7a83a960)
 
-# Gradle Stuff
+# Gradle Setup
 
 To get started add modrinth's maven to your repositories like such:
 
@@ -25,53 +25,60 @@ dependencies {
 }
 ```
 
-swap `4.0-NEOFORGE-1.21.1` for the latest version which can be found on the modrinth/curseforge page.
+`4.0-NEOFORGE-1.21.1` should be the latest version which can be found on the modrinth/curseforge page.
 
-Once you've added the dependency you can now start using the library.
+You can now start using the library.
 
 # Registering Sections
 
-To register a section simply call [FancyTabSections.addSection](https://github.com/MC-Expanded/Fancy-Tabs-Neo/blob/1.21.1-NEOFORGE/src/main/java/net/mcexpanded/fancytabsections/FancyTabSections.java#L32C5-L32C73).
+To register a section simply call [FancyTabSections#addSection](https://github.com/MC-Expanded/Fancy-Tabs-Sections/blob/1.21.1/src/main/java/net/mcexpanded/fancytabsections/FancyTabSections.java#L34-L37) providing a `Section`.
 
-Fancy Tab Sections provides an example class which can be [found here](https://github.com/MC-Expanded/Fancy-Tabs-Neo/blob/1.21.1-NEOFORGE/src/main/java/net/mcexpanded/fancytabsections/FTSExampleMod.java).
+![image](https://github.com/user-attachments/assets/cccee0b8-1e70-43bf-b5fb-cdd9ccef0ae2)
+
+Fancy Tab Sections provides an example class with several implementation examples which can be [found here](https://github.com/MC-Expanded/Fancy-Tabs-Neo/blob/1.21.1-NEOFORGE/src/main/java/net/mcexpanded/fancytabsections/FTSExampleMod.java).
+
+Here is an example of an implementation
+
+```
+//this adds a solid coloured section to the CreativeModeTab registered under the ID "fancytabsections:dirty_tools"
+        FancyTabSections.addSection(rl("dirty_tools"),
+                //identifier of the section
+                new SectionColored(rl("very_dirty_tools"))
+                        //title to display in the "empty row" (banner) of the section
+                        //by default the title will use the translation key `section.[namespace].[path]`, just as shown here
+                        .setTitle(Component.translatable("section.fancytabsections.very_dirty_tools"))
+                        //background color of the "empty row" - ARGB
+                        .setBannerColor(0xFF1a1a2e)
+                        //text color - ARGB
+                        .setTextColor(0xFFBBAA66)
+                        //text shadow
+                        .setTextShadow(true)
+
+                        //adds an item
+                        .add(Items.BRUSH)
+                        //adds a modded item, using the DeferredItem<Item>
+                        .add(FTSExampleModItems.MISSINGNO)
+                        //adds an ItemStack
+                        .add(() ->
+                        {
+                            ItemStack exampleItemStack = Items.STONE_AXE.getDefaultInstance();
+                            exampleItemStack.setDamageValue(20);
+                            return exampleItemStack;
+                        })
+                        //adds a registry dependent item
+                        .add((registry) ->
+                        {
+                            //in this example we use the registry to access the minecraft:pickaxes tag, and all items from it!
+                            return registry.lookup(Registries.ITEM)
+                                    .map(lookup -> lookup.get(ItemTags.PICKAXES)
+                                            .map(named -> named.stream()
+                                                    .map(holder -> holder.value().getDefaultInstance()).toList()
+                                            ).orElse(List.of()))
+                                    .orElseGet(List::of);
+                        })
+        );
+```
 
 You may also look at [Starcatcher which implements this library](https://github.com/wdiscute/starcatcher/blob/2.4-neoforge-1.21.1/src/main/java/com/wdiscute/starcatcher/registry/SCCreativeModeTabs.java).
-
-Here is an example of a section
-
-```
-// This adds a solid coloured section to the creative mode tab registered under the ID "shiny_things"
-        FancyTabSections.addSection(rl("shiny_things"),
-                new SectionColored(
-
-                        //identifier of the section
-                        rl("apples"),
-
-                        //Title to display in the "empty row" of the section
-                        Component.translatable("itemGroup.fancytabsections.apples"),
-
-                        //background color of the "empty row" - ARGB
-                        0xFF1a1a2e,
-
-                        //text color - ARGB
-                        0xFFFFFFFF,
-
-                        //creates a new conglomerate - items are listed in the order they are added
-                        ConglomerateOfItems.create()
-                                //adds a modded item
-                                .add(FTSExampleModItems.MISSINGNO)
-
-                                //adds an item
-                                .add(Items.GOLDEN_APPLE)
-
-                                //adds an ItemStack
-                                .add(exampleItemStack)
-
-                                //adds every item in the DeferredRegister
-                                .add(FTSExampleModItems.ITEMS)
-                )
-        );
-
-```
 
 Please note that Fancy Tab Sections does not register a Creative Mode Tab for you.
