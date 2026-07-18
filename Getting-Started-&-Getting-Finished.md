@@ -92,7 +92,11 @@ Here is an example of an implementation
 
 You may also look at [Starcatcher which implements this library](https://github.com/wdiscute/starcatcher/blob/v3-1.21.1/src/main/java/com/wdiscute/starcatcher/registry/SCCreativeModeTabs.java).
 
-Please note that Fancy Tab Sections does not register a Creative Mode Tab for you.
+Please note that Fancy Tab Sections does not register a Creative Mode Tab for you. You can either register your tab as usual, or use FTS's helper
+```
+//register creative mode tab
+FancyTabSections.registerCreativeModeTab(modEventBus, rl("fancy_things"), Items.DIAMOND);
+```
 
 # Making your own custom Section behaviour
 
