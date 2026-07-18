@@ -29,6 +29,15 @@ dependencies {
 
 You can now start using the library.
 
+> [!CAUTION] 
+> **DO NOT ADD A VERSION RANGE TO YOUR `neoforge.mods.toml`**!!
+>
+> Backwards-compatible Jar-in-Jar libraries such as FTS should not have a version range in your mods.toml
+> 
+> Doing so will prevent other mods from loading newer versions, possibly causing crashes!
+>
+> FTS does not need to be defined in your mods.toml as it's always included regardless.
+
 # Registering Sections
 
 To register a section simply call [FancyTabSections#addSection](https://github.com/MC-Expanded/Fancy-Tabs-Sections/blob/1.21.1/src/main/java/net/mcexpanded/fancytabsections/FancyTabSections.java#L34-L37) inside your mod's constructor, providing a `Section`.
@@ -81,7 +90,7 @@ Here is an example of an implementation
         );
 ```
 
-You may also look at [Starcatcher which implements this library](https://github.com/wdiscute/starcatcher/blob/2.4-neoforge-1.21.1/src/main/java/com/wdiscute/starcatcher/registry/SCCreativeModeTabs.java).
+You may also look at [Starcatcher which implements this library](https://github.com/wdiscute/starcatcher/blob/v3-1.21.1/src/main/java/com/wdiscute/starcatcher/registry/SCCreativeModeTabs.java).
 
 Please note that Fancy Tab Sections does not register a Creative Mode Tab for you.
 
