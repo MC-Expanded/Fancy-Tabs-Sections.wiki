@@ -1,4 +1,4 @@
-Fancy Tabs Neo is a library mod made to be Jar-in-Jar'd which allows for the use of Sections in Creative Mode Inventory Tabs
+Fancy Tab Sections enables developers to make Sections for their Creative Mode Tabs. The library is designed to be Jar-in-Jar'd, meaning no extra downloads are needed for the end user.
 
 ![image](https://github.com/user-attachments/assets/813d8973-8f6e-4a66-84a0-58fa7a83a960)
 
@@ -21,21 +21,23 @@ You can then add Fancy Tab Sections to your dependencies like such:
 ```
 dependencies {
     //fancy tab sections
-    jarJar(implementation("maven.modrinth:fancytabsections:4.0-NEOFORGE-1.21.1"))
+    jarJar(implementation("maven.modrinth:fancytabsections:6.0-NEOFORGE-1.21.1"))
 }
 ```
 
-`4.0-NEOFORGE-1.21.1` should be the latest version which can be found on the modrinth/curseforge page.
+`6.0-NEOFORGE-1.21.1` should be the latest version which can be found on the modrinth/curseforge page.
 
 You can now start using the library.
 
 # Registering Sections
 
-To register a section simply call [FancyTabSections#addSection](https://github.com/MC-Expanded/Fancy-Tabs-Sections/blob/1.21.1/src/main/java/net/mcexpanded/fancytabsections/FancyTabSections.java#L34-L37) providing a `Section`.
+To register a section simply call [FancyTabSections#addSection](https://github.com/MC-Expanded/Fancy-Tabs-Sections/blob/1.21.1/src/main/java/net/mcexpanded/fancytabsections/FancyTabSections.java#L34-L37) inside your mod's constructor, providing a `Section`.
 
 ![image](https://github.com/user-attachments/assets/cccee0b8-1e70-43bf-b5fb-cdd9ccef0ae2)
 
 Fancy Tab Sections provides an example class with several implementation examples which can be [found here](https://github.com/MC-Expanded/Fancy-Tabs-Neo/blob/1.21.1-NEOFORGE/src/main/java/net/mcexpanded/fancytabsections/FTSExampleMod.java).
+
+There are 2 built-in ready-to-use classes which implement section. `SectionTextured` and `SectionColored`.
 
 Here is an example of an implementation
 
