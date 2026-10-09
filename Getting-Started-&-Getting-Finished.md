@@ -21,11 +21,11 @@ You can then add Fancy Tab Sections to your dependencies like such:
 ```
 dependencies {
     //fancy tab sections
-    jarJar(implementation("maven.modrinth:fancytabsections:6.0-NEOFORGE-1.21.1"))
+    jarJar(implementation("maven.modrinth:fancytabsections:6.2-NEOFORGE-1.21.1"))
 }
 ```
 
-`6.0-NEOFORGE-1.21.1` should be the latest version which can be found on the modrinth/curseforge page.
+`6.2-NEOFORGE-1.21.1` should be the latest version which can be found on the modrinth/curseforge page.
 
 You can now start using the library.
 
